@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay — Watch & Track Anime & Manga Smart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-icon">&#9654;</span>
+                <span>Flip<span class="brand-accent">Play</span></span>
+            </a>
+
+            <div class="nav-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search anime or manga...">
+                <span class="kbd-hint">CTRL K</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#katalog-section" class="nav-link active">Discover</a>
+                <a href="creator-studio.html" id="creator-studio-menu" class="nav-link nav-link-creator hidden">Creator Studio</a>
+                <button type="button" id="check-profile-btn" class="btn btn-secondary btn-sm">Cek Profil</button>
+                <div id="guest-menu" class="nav-links">
+                    <a href="register.html" class="nav-link">Register</a>
+                    <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+                </div>
+                <div id="user-menu" class="nav-links hidden">
+                    <span id="user-badge" class="user-badge"></span>
+                    <button type="button" id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-inner">
+            <div>
+                <svg class="hero-illustration" viewBox="0 0 460 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- Night sky stars -->
+                    <circle cx="60" cy="45" r="2" fill="#818cf8" opacity="0.7"/>
+                    <circle cx="140" cy="28" r="1.5" fill="#c7d2fe" opacity="0.6"/>
+                    <circle cx="310" cy="36" r="2" fill="#818cf8" opacity="0.7"/>
+                    <circle cx="400" cy="70" r="1.5" fill="#c7d2fe" opacity="0.5"/>
+                    <circle cx="240" cy="20" r="1.5" fill="#818cf8" opacity="0.5"/>
+                    <!-- Glowing shelf -->
+                    <rect x="175" y="72" width="118" height="168" rx="6" fill="#1a2442" stroke="#334475" stroke-width="2"/>
+                    <line x1="183" y1="120" x2="285" y2="120" stroke="#334475" stroke-width="3"/>
+                    <line x1="183" y1="168" x2="285" y2="168" stroke="#334475" stroke-width="3"/>
+                    <line x1="183" y1="214" x2="285" y2="214" stroke="#334475" stroke-width="3"/>
+                    <!-- Shelf books/manga -->
+                    <rect x="190" y="90" width="12" height="28" rx="2" fill="#6366f1"/>
+                    <rect x="205" y="94" width="10" height="24" rx="2" fill="#818cf8"/>
+                    <rect x="218" y="88" width="13" height="30" rx="2" fill="#4f46e5"/>
+                    <rect x="234" y="95" width="10" height="23" rx="2" fill="#a5b4fc"/>
+                    <rect x="192" y="138" width="11" height="28" rx="2" fill="#4338ca"/>
+                    <rect x="206" y="140" width="12" height="26" rx="2" fill="#6366f1"/>
+                    <rect x="221" y="135" width="11" height="31" rx="2" fill="#818cf8"/>
+                    <rect x="255" y="142" width="12" height="24" rx="2" fill="#c7d2fe"/>
+                    <!-- Lantern on shelf -->
+                    <ellipse cx="234" cy="64" rx="14" ry="8" fill="#fbbf24" opacity="0.25"/>
+                    <rect x="227" y="54" width="14" height="18" rx="6" fill="#fde68a"/>
+                    <!-- Flying owl-mascot -->
+                    <ellipse cx="95" cy="78" rx="26" ry="20" fill="#c7d2fe"/>
+                    <path d="M70 72 C52 56, 48 80, 68 88 Z" fill="#a5b4fc"/>
+                    <path d="M120 72 C138 56, 142 80, 122 88 Z" fill="#a5b4fc"/>
+                    <circle cx="88" cy="76" r="4" fill="#1e1b4b"/>
+                    <circle cx="102" cy="76" r="4" fill="#1e1b4b"/>
+                    <!-- Readers / Viewers -->
+                    <circle cx="96" cy="175" r="20" fill="#6366f1"/>
+                    <path d="M72 242 C72 206, 120 206, 120 242 Z" fill="#4f46e5"/>
+                    <rect x="100" y="196" width="26" height="20" rx="3" transform="rotate(-12 100 196)" fill="#e0e7ff"/>
+                    <circle cx="152" cy="168" r="18" fill="#818cf8"/>
+                    <path d="M130 242 C130 202, 174 202, 174 242 Z" fill="#4338ca"/>
+                    <circle cx="332" cy="158" r="22" fill="#6366f1"/>
+                    <path d="M304 242 C304 196, 360 196, 360 242 Z" fill="#4f46e5"/>
+                    <rect x="275" y="150" width="28" height="36" rx="4" transform="rotate(-14 275 150)" fill="#818cf8"/>
+                    <!-- Ground shadow -->
+                    <ellipse cx="230" cy="246" rx="185" ry="12" fill="#070b14" opacity="0.7"/>
+                </svg>
+            </div>
+
+            <div>
+                <div class="hero-badges">
+                    <span class="hero-pill">Anime &amp; Manga Catalog</span>
+                    <span class="hero-pill">Creator Studio + JWT</span>
+                </div>
+                <h1 class="hero-title">Track &amp; flip smart.</h1>
+                <p class="hero-subtitle">
+                    Track every anime and manga, build your personal watchlist, and discover new favorites from creators on FlipPlay.
+                </p>
+                <div class="hero-cta-row">
+                    <a href="register.html" id="hero-join-btn" class="btn btn-primary btn-lg">Join FlipPlay</a>
+                    <a href="#katalog-section" class="btn btn-secondary btn-lg">Browse Catalog</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features-section">
+        <div class="features-grid">
+            <a href="#katalog-section" class="feature-card" onclick="setTimeout(() => document.querySelector('#search-input').focus(), 200)">
+                <div class="feature-card-top">
+                    <h3>Find</h3>
+                    <span class="feature-icon">&#128269;</span>
+                </div>
+                <p>Search and filter anime or manga titles quickly by keyword and category.</p>
+            </a>
+            <a href="#katalog-section" class="feature-card">
+                <div class="feature-card-top">
+                    <h3>Track</h3>
+                    <span class="feature-icon">&#128278;</span>
+                </div>
+                <p>Save your favorite series to your personal watchlist with one click.</p>
+            </a>
+            <a href="creator-studio.html" class="feature-card">
+                <div class="feature-card-top">
+                    <h3>Create</h3>
+                    <span class="feature-icon">&#127912;</span>
+                </div>
+                <p>Publish new anime or manga entries and upload cover artwork in Creator Studio.</p>
+            </a>
+            <a href="#katalog-section" class="feature-card">
+                <div class="feature-card-top">
+                    <h3>Discover</h3>
+                    <span class="feature-icon">&#10024;</span>
+                </div>
+                <p>Uncover top-rated anime and manga curated directly from the FlipPlay API.</p>
+            </a>
+        </div>
+    </section>
+
+    <main class="container" id="katalog-section">
+        <div class="section-header">
+            <div>
+                <h2>Trending on FlipPlay</h2>
+                <p>Koleksi anime dan manga terbaru yang tersedia di katalog FlipPlay.</p>
+            </div>
+            <div class="toolbar">
+                <select id="type-filter">
+                    <option value="">Semua Tipe</option>
+                    <option value="anime">Anime</option>
+                    <option value="manga">Manga</option>
+                </select>
+                <button type="button" id="search-btn" class="btn btn-primary btn-sm">Terapkan</button>
+            </div>
+        </div>
+
+        <div id="action-feedback" class="alert hidden"></div>
+        <div id="status-message" class="status-message"></div>
+        <div id="media-grid" class="media-grid"></div>
+        <div id="pagination" class="pagination"></div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script>
+        let currentPage = 1;
+
+        async function loadMedia(page = 1) {
+            currentPage = page;
+            const gridEl = document.querySelector('#media-grid');
+            const statusEl = document.querySelector('#status-message');
+            const search = document.querySelector('#search-input').value.trim();
+            const type = document.querySelector('#type-filter').value;
+
+            statusEl.textContent = 'Memuat konten FlipPlay...';
+            gridEl.innerHTML = '';
+
+            const params = new URLSearchParams({ page });
+            if (search) params.append('search', search);
+            if (type) params.append('type', type);
+
+            try {
+                const result = await apiFetch(`/media?${params.toString()}`, { skipAuthRedirect: true });
+                const items = result.data || [];
+
+                if (items.length === 0) {
+                    statusEl.textContent = 'Tidak ada konten media yang ditemukan.';
+                    renderPagination(result.meta);
+                    return;
+                }
+
+                statusEl.textContent = '';
+                gridEl.innerHTML = items.map((item) => {
+                    const coverHtml = item.file_url
+                        ? `<a href="${escapeHtml(item.file_url)}" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;height:100%;">
+                               <img src="${escapeHtml(item.file_url)}" alt="${escapeHtml(item.title)}" class="media-cover">
+                           </a>`
+                        : `<div class="media-cover-placeholder">
+                               <span>&#127916;</span>
+                               <span>${escapeHtml(item.title)}</span>
+                           </div>`;
+
+                    const countLabel = item.type === 'anime'
+                        ? (item.episodes ? `${item.episodes} Eps` : 'Anime')
+                        : (item.chapters ? `${item.chapters} Ch` : 'Manga');
+
+                    return `
+                        <article class="media-card">
+                            <div class="media-cover-wrap">
+                                ${coverHtml}
+                                <span class="media-type-pill badge-${escapeHtml(item.type)}">${escapeHtml(item.type)}</span>
+                                <span class="media-rating-pill">&#9733; ${Number(item.rating).toFixed(1)}</span>
+                            </div>
+                            <div class="media-body">
+                                <h3 class="media-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</h3>
+                                <p class="media-meta">${escapeHtml(item.genre)} &bull; ${escapeHtml(countLabel)}</p>
+                                <div class="media-actions">
+                                    <button
+                                        type="button"
+                                        class="btn btn-secondary btn-sm btn-block"
+                                        onclick="addToWatchlist(${Number(item.id)}, this)"
+                                    >
+                                        + Watchlist
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                renderPagination(result.meta);
+            } catch (error) {
+                statusEl.textContent = '';
+                showBanner(document.querySelector('#action-feedback'), `Gagal memuat katalog: ${error.message}`, 'error');
+            }
+        }
+
+        function renderPagination(meta) {
+            const paginationEl = document.querySelector('#pagination');
+            paginationEl.innerHTML = '';
+            if (!meta || meta.last_page <= 1) return;
+
+            if (meta.current_page > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'btn btn-secondary btn-sm';
+                prevBtn.textContent = 'Sebelumnya';
+                prevBtn.addEventListener('click', () => loadMedia(meta.current_page - 1));
+                paginationEl.appendChild(prevBtn);
+            }
+
+            const info = document.createElement('span');
+            info.className = 'media-meta';
+            info.textContent = `Halaman ${meta.current_page} dari ${meta.last_page}`;
+            paginationEl.appendChild(info);
+
+            if (meta.current_page < meta.last_page) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'btn btn-secondary btn-sm';
+                nextBtn.textContent = 'Berikutnya';
+                nextBtn.addEventListener('click', () => loadMedia(meta.current_page + 1));
+                paginationEl.appendChild(nextBtn);
+            }
+        }
+
+        async function addToWatchlist(mediaId, btn) {
+            const feedbackEl = document.querySelector('#action-feedback');
+            const userId = getUserId();
+            showBanner(feedbackEl, '');
+
+            btn.disabled = true;
+            const originalText = btn.textContent;
+            btn.textContent = 'Memproses...';
+
+            try {
+                const targetUserId = userId || 0;
+                const res = await apiFetch(`/users/${targetUserId}/collection`, {
+                    method: 'POST',
+                    body: JSON.stringify({ media_id: mediaId }),
+                });
+                showBanner(feedbackEl, res.message || 'Berhasil ditambahkan ke watchlist.', 'success');
+            } catch (error) {
+                if (error.status === 403) {
+                    showBanner(feedbackEl, 'Akses ditolak (403): Anda tidak memiliki izin untuk aksi ini.', 'error');
+                } else {
+                    showBanner(feedbackEl, error.message || 'Gagal menambahkan ke watchlist.', 'error');
+                }
+            } finally {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        }
+
+        async function checkProtectedProfile() {
+            const feedbackEl = document.querySelector('#action-feedback');
+            showBanner(feedbackEl, '');
+            try {
+                const res = await apiFetch('/auth/me');
+                showBanner(
+                    feedbackEl,
+                    `Sesi aktif: ${res.user.name} (${res.user.email}) — Role: ${res.user.role}`,
+                    'success'
+                );
+            } catch (error) {
+                showBanner(feedbackEl, `Akses ditolak: ${error.message}`, 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavigation();
+            loadMedia(1);
+
+            if (getToken()) {
+                const joinBtn = document.querySelector('#hero-join-btn');
+                if (joinBtn) {
+                    joinBtn.textContent = 'Explore Trending';
+                    joinBtn.setAttribute('href', '#katalog-section');
+                }
+            }
+
+            document.querySelector('#search-btn').addEventListener('click', () => loadMedia(1));
+            document.querySelector('#type-filter').addEventListener('change', () => loadMedia(1));
+            document.querySelector('#search-input').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') loadMedia(1);
+            });
+            document.querySelector('#check-profile-btn').addEventListener('click', checkProtectedProfile);
+
+            // Shortcut Ctrl+K seperti Hardcover
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                    e.preventDefault();
+                    document.querySelector('#search-input').focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

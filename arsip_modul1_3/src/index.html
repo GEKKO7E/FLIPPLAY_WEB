@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth bg-black text-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay Indonesia</title>
+  <link rel="stylesheet" href="./output.css">
+</head>
+<body class="bg-black text-white antialiased min-h-screen flex flex-col font-sans selection:bg-red-600 selection:text-white">
+
+  <header class="border-b border-neutral-800 bg-black sticky top-0 z-50">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-2xl sm:text-3xl font-black tracking-tight text-red-600 uppercase">FLIPPLAY</a>
+        <div class="hidden md:flex items-center gap-5 text-xs font-semibold text-neutral-300">
+          <a href="#vibe-grid" class="hover:text-red-500 transition">The Vibe Grid</a>
+          <a href="#keunggulan" class="hover:text-red-500 transition">Keunggulan</a>
+          <a href="#faq" class="hover:text-red-500 transition">FAQ</a>
+          <a href="#contact" class="hover:text-red-500 transition">Bantuan</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <select class="bg-neutral-900 text-white text-xs px-3 py-1.5 border border-neutral-700 rounded cursor-pointer">
+          <option>Bahasa Indonesia</option>
+          <option>English</option>
+        </select>
+        <a href="#contact" class="hidden sm:inline-block bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold px-4 py-1.5 rounded transition">
+          Masuk
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden text-neutral-300 hover:text-white p-1 rounded focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-800 bg-neutral-950 px-4 py-3 space-y-2 text-xs font-medium">
+      <a href="#vibe-grid" class="block py-1.5 text-neutral-300 hover:text-red-500">The Vibe Grid</a>
+      <a href="#keunggulan" class="block py-1.5 text-neutral-300 hover:text-red-500">Keunggulan</a>
+      <a href="#faq" class="block py-1.5 text-neutral-300 hover:text-red-500">FAQ</a>
+      <a href="#contact" class="block py-1.5 text-neutral-300 hover:text-red-500">Bantuan</a>
+      <a href="#contact" class="block text-center mt-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded">Masuk</a>
+    </div>
+  </header>
+
+  <section class="border-b-4 border-red-600 px-4 py-16 sm:py-24 text-center bg-black">
+    <div class="max-w-3xl mx-auto space-y-4">
+      <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded">
+        PLATFORM HIBURAN TERPADU
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+        Tonton Anime & Drama, Baca Manga Tanpa Batas
+      </h1>
+      <p class="text-base sm:text-lg text-neutral-300">
+        Harga mulai dari <strong class="text-red-500">Rp-</strong>/bulan. Batalkan kapan saja.
+      </p>
+      <p class="text-xs sm:text-sm text-neutral-400">
+        Siap menikmati hiburan tanpa batas? Masukkan email untuk mulai berlangganan.
+      </p>
+      
+      <form id="hero-email-form" action="#contact" method="GET" class="pt-4 max-w-md mx-auto flex flex-col sm:flex-row gap-2">
+        <input 
+          id="hero-email-input"
+          type="email" 
+          placeholder="Alamat email Anda" 
+          class="flex-1 px-4 py-3 rounded bg-neutral-900 border border-neutral-700 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-600"
+        >
+        <button 
+          type="submit" 
+          class="px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded transition shrink-0 cursor-pointer"
+        >
+          Mulai &gt;
+        </button>
+      </form>
+      <p id="hero-email-msg" class="text-xs hidden mt-2"></p>
+    </div>
+  </section>
+
+  <main class="w-full flex-grow bg-black">
+    <section id="vibe-grid" class="max-w-6xl mx-auto px-4 sm:px-8 py-12 scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div class="border-l-4 border-red-600 pl-3">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">The Vibe Grid</h2>
+          <p class="text-xs sm:text-sm text-neutral-400 mt-1">Eksplorasi katalog anime & media FlipPlay berdasarkan genre dan suasana hati Anda.</p>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-neutral-300 bg-neutral-900 border border-neutral-800 px-3.5 py-2 rounded-xl self-start md:self-auto shadow-sm">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+          </span>
+          <span id="vibe-status-count" class="font-medium">Memuat data...</span>
+        </div>
+      </div>
+
+      <div class="bg-neutral-900/90 border border-neutral-800 rounded-2xl p-4 sm:p-6 mb-8 space-y-5 shadow-lg">
+        
+        <div>
+          <label for="vibe-search" class="block text-xs font-bold text-neutral-300 uppercase tracking-wider mb-2">
+            Unified Search
+          </label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="vibe-search" 
+              placeholder="Cari judul anime secara real-time (contoh: Frieren, Steins;Gate, Hunter x Hunter, Gintama)..." 
+              class="w-full bg-black border border-neutral-700 rounded-xl px-4 py-3 pl-11 pr-24 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-600 transition"
+            >
+            <span class="absolute left-3.5 top-3.5 text-neutral-500 pointer-events-none text-base">🔍</span>
+            <button 
+              id="vibe-search-clear" 
+              type="button" 
+              class="hidden absolute right-3 top-2.5 text-xs bg-neutral-800 hover:bg-neutral-700 text-neutral-300 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+            >
+              ✕ Hapus
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold text-neutral-300 uppercase tracking-wider">
+              Aura-Based Discovery
+            </span>
+            <span id="active-aura-label" class="text-xs text-red-400 font-semibold">Aura: Semua Vibe</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2 sm:gap-2.5" id="aura-buttons-container">
+            <button 
+              type="button" 
+              data-aura="all" 
+              class="aura-btn active-aura px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-red-600 bg-red-600 text-white shadow-md shadow-red-600/30 cursor-pointer"
+            >
+              All Vibe
+            </button>
+            <button 
+              type="button" 
+              data-aura="high-energy" 
+              class="aura-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-neutral-800 bg-neutral-950 text-neutral-300 hover:border-red-600 hover:text-white cursor-pointer"
+            >
+              High Energy
+            </button>
+            <button 
+              type="button" 
+              data-aura="melancholy" 
+              class="aura-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-neutral-800 bg-neutral-950 text-neutral-300 hover:border-red-600 hover:text-white cursor-pointer"
+            >
+              Melancholy
+            </button>
+            <button 
+              type="button" 
+              data-aura="binge-mode" 
+              class="aura-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-neutral-800 bg-neutral-950 text-neutral-300 hover:border-red-600 hover:text-white cursor-pointer"
+            >
+              Marathon Mode
+            </button>
+            <button 
+              type="button" 
+              data-aura="chill" 
+              class="aura-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border border-neutral-800 bg-neutral-950 text-neutral-300 hover:border-red-600 hover:text-white cursor-pointer"
+            >
+              Chill & Cozy
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="vibe-loading" class="py-20 text-center flex flex-col items-center justify-center">
+        <div class="w-12 h-12 border-4 border-neutral-800 border-t-red-600 rounded-full animate-spin mb-4"></div>
+        <h3 class="text-base font-bold text-white">Memuat The Vibe Grid...</h3>
+        <p class="text-xs text-neutral-400 mt-1">Mengambil data manga dari public API (Kitsu REST API)</p>
+      </div>
+
+      <div id="vibe-error" class="hidden my-6 p-6 sm:p-8 rounded-2xl bg-red-950/40 border-2 border-red-600/60 text-center">
+        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-600/20 text-red-500 flex items-center justify-center text-xl font-bold">
+          ⚠️
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-white mb-1">Gagal Mengambil Data dari API Publik</h3>
+        <p id="vibe-error-msg" class="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto mb-5 leading-relaxed">
+          Terjadi kesalahan saat memproses permintaan API.
+        </p>
+        <div class="flex items-center justify-center">
+          <button 
+            id="vibe-retry-btn" 
+            type="button" 
+            class="px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-lg transition shadow cursor-pointer flex items-center gap-2"
+          >
+            <span>🔄</span> Coba Lagi (Fetch API)
+          </button>
+        </div>
+      </div>
+
+      <div id="vibe-empty" class="hidden py-16 text-center bg-neutral-900/60 border border-neutral-800 rounded-2xl p-8 my-6">
+        <span class="text-4xl mb-3 block">🔍</span>
+        <h3 class="text-lg font-bold text-white mb-1">Media Tidak Ditemukan</h3>
+        <p class="text-xs text-neutral-400 max-w-md mx-auto mb-4">
+          Tidak ada judul yang sesuai dengan pencarian atau getaran Aura yang dipilih.
+        </p>
+        <button 
+          id="vibe-reset-btn" 
+          type="button" 
+          class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition cursor-pointer"
+        >
+          Reset Pencarian & Aura
+        </button>
+      </div>
+
+      <div id="vibe-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      </div>
+    </section>
+
+    <section id="keunggulan" class="max-w-6xl mx-auto px-4 sm:px-8 py-10 border-t border-neutral-900 scroll-mt-20">
+      <div class="border-l-4 border-red-600 pl-3 mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Alasan Lainnya untuk Bergabung</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <article class="bg-neutral-900 border border-neutral-800 hover:border-red-600 rounded-xl p-5 flex flex-col justify-between transition min-h-[160px]">
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">Nikmati di TV-mu</h3>
+            <p class="text-xs text-neutral-400">Tonton di Smart TV, PlayStation, Xbox, Chromecast, dan PC.</p>
+          </div>
+          <span class="self-end text-2xl">📺</span>
+        </article>
+
+        <article class="bg-neutral-900 border border-neutral-800 hover:border-red-600 rounded-xl p-5 flex flex-col justify-between transition min-h-[160px]">
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">Download Offline</h3>
+            <p class="text-xs text-neutral-400">Simpan video anime dan chapter manga untuk dinikmati tanpa kuota.</p>
+          </div>
+          <span class="self-end text-2xl">⬇️</span>
+        </article>
+
+        <article class="bg-neutral-900 border border-neutral-800 hover:border-red-600 rounded-xl p-5 flex flex-col justify-between transition min-h-[160px]">
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">Tonton di Mana Pun</h3>
+            <p class="text-xs text-neutral-400">Beralih mulus dari streaming laptop ke membaca komik di smartphone.</p>
+          </div>
+          <span class="self-end text-2xl">📱</span>
+        </article>
+
+        <article class="bg-neutral-900 border border-neutral-800 hover:border-red-600 rounded-xl p-5 flex flex-col justify-between transition min-h-[160px]">
+          <div>
+            <h3 class="text-base font-bold text-white mb-1">Profil untuk Anak</h3>
+            <p class="text-xs text-neutral-400">Ruang khusus keluarga dengan perlindungan kontrol batas usia anak.</p>
+          </div>
+          <span class="self-end text-2xl">👶</span>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-6xl mx-auto px-4 sm:px-8 py-10 border-t border-neutral-900 scroll-mt-20">
+      <div class="border-l-4 border-red-600 pl-3 mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-white">Tanya Jawab Umum</h2>
+      </div>
+
+      <div class="space-y-2">
+        <details class="group bg-neutral-900 border border-neutral-800 rounded">
+          <summary class="flex justify-between items-center p-4 text-sm sm:text-base cursor-pointer list-none select-none text-white hover:text-red-500 transition">
+            <span>Apa itu FlipPlay?</span>
+            <span class="text-xl font-light text-red-500 group-open:rotate-45 transition">+</span>
+          </summary>
+          <div class="p-4 pt-0 text-xs sm:text-sm text-neutral-400 border-t border-neutral-800">
+            FlipPlay adalah platform terpadu untuk streaming anime simulcast, drama Asia, membaca manga, dan novel digital berlisensi resmi.
+          </div>
+        </details>
+
+        <details class="group bg-neutral-900 border border-neutral-800 rounded">
+          <summary class="flex justify-between items-center p-4 text-sm sm:text-base cursor-pointer list-none select-none text-white hover:text-red-500 transition">
+            <span>Berapa biaya langganan per bulan?</span>
+            <span class="text-xl font-light text-red-500 group-open:rotate-45 transition">+</span>
+          </summary>
+          <div class="p-4 pt-0 text-xs sm:text-sm text-neutral-400 border-t border-neutral-800">
+            Biaya mulai dari Rp49.000 hingga Rp149.000 per bulan tanpa kontrak jangka panjang dan bisa dibatalkan kapan saja.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 scroll-mt-20">
+      <div class="bg-neutral-900 border-2 border-red-600 rounded-xl p-6 sm:p-8">
+        <div class="mb-5">
+          <span class="text-xs font-bold text-red-500 uppercase tracking-wider">Pusat Bantuan</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Hubungi Tim FlipPlay</h2>
+          <p class="text-xs text-neutral-400 mt-1">Punya kendala akun atau pertanyaan seputar layanan? Kirim pesan ke tim kami.</p>
+        </div>
+
+        <div id="contact-feedback" class="hidden mb-4"></div>
+
+        <form id="contact-form" action="#" method="POST" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="name" class="block text-[11px] font-medium text-neutral-400 mb-1">Nama Lengkap</label>
+              <input type="text" id="name" name="name" required placeholder="Contoh: Pratama" 
+                class="w-full bg-black border border-neutral-700 rounded px-3 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-red-600">
+            </div>
+            <div>
+              <label for="email" class="block text-[11px] font-medium text-neutral-400 mb-1">Alamat Email</label>
+              <input type="email" id="email" name="email" required placeholder="nama@email.com" 
+                class="w-full bg-black border border-neutral-700 rounded px-3 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-red-600">
+            </div>
+          </div>
+
+          <div>
+            <label for="topic" class="block text-[11px] font-medium text-neutral-400 mb-1">Topik Bantuan</label>
+            <select id="topic" name="topic" 
+              class="w-full bg-black border border-neutral-700 rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600">
+              <option>Pertanyaan Langganan & Pembayaran</option>
+              <option>Kendala Streaming Video / Baca Manga</option>
+              <option>Kerja Sama & Lisensi Kreator</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-[11px] font-medium text-neutral-400 mb-1">Pesan</label>
+            <textarea id="message" name="message" rows="3" required placeholder="Tuliskan kendala Anda..." 
+              class="w-full bg-black border border-neutral-700 rounded px-3 py-2 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-red-600 resize-none"></textarea>
+          </div>
+
+          <button type="submit" 
+            class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded transition uppercase tracking-wider cursor-pointer">
+            Kirim Pesan Bantuan
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-neutral-800 bg-black text-neutral-500 text-xs py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-4">
+      <p>Pertanyaan? Hubungi <span class="text-white font-semibold">0800-140-FLIP</span> atau <span class="text-red-500">support@flipplay.id</span></p>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <a href="#vibe-grid" class="hover:text-red-500 transition">The Vibe Grid</a>
+        <a href="#" class="hover:text-red-500 transition">Syarat & Ketentuan</a>
+        <a href="#" class="hover:text-red-500 transition">Kebijakan Privasi</a>
+        <a href="#contact" class="hover:text-red-500 transition">Hubungi Kami</a>
+      </div>
+
+      <p class="text-[11px] text-neutral-600 pt-2 border-t border-neutral-900">
+        © 2026 FlipPlay
+      </p>
+    </div>
+  </footer>
+
+  <div id="anime-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative bg-neutral-900 border border-neutral-700 rounded-2xl max-w-2xl w-full p-5 sm:p-7 text-white shadow-2xl max-h-[90vh] flex flex-col">
+      <button id="modal-close-btn" type="button" aria-label="Tutup modal" class="absolute top-4 right-4 text-neutral-400 hover:text-white bg-neutral-800 hover:bg-neutral-700 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition z-10 cursor-pointer">
+        ✕
+      </button>
+      <div id="modal-content" class="overflow-y-auto pr-1">
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

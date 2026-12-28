@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .text-stroke-netflix {
+    -webkit-text-stroke: 4px #595959;
+    color: #000;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+}

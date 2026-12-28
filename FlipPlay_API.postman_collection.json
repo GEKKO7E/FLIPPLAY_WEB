@@ -1,0 +1,388 @@
+{
+	"info": {
+		"_postman_id": "d2f1a54a-8b93-4a67-b5b9-7b3b7bb5d555",
+		"name": "FlipPlay REST API - Demo Modul 5 (JWT, RBAC & Upload)",
+		"description": "Koleksi Postman untuk Demo Praktikum Pemrograman Web Modul 5: Autentikasi JWT, Middleware & Proteksi Route, RBAC (User & Creator), Creator Studio, dan File Upload.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Autentikasi JWT",
+			"item": [
+				{
+					"name": "POST Register User Baru (Public - 201)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"User Demo\",\n    \"email\": \"userdemo@flipplay.local\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					}
+				},
+				{
+					"name": "POST Login sebagai User Biasa (Public - 200)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"pratama@flipplay.local\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "POST Login sebagai Creator (Public - 200)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"creator@flipplay.local\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "POST Login Password Salah (Failure - 401)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"creator@flipplay.local\",\n    \"password\": \"passwordsalah\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					}
+				},
+				{
+					"name": "GET Me Tanpa Token (Failure - 401 Unauthenticated)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "GET Me Dengan Bearer Token (Protected - 200)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "me"]
+						}
+					}
+				},
+				{
+					"name": "POST Logout (Matikan / Blacklist Token - 200)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/auth/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "logout"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Public Catalog (Tanpa Token)",
+			"item": [
+				{
+					"name": "GET All Media (Public - 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media",
+							"host": ["{{base_url}}"],
+							"path": ["api", "media"]
+						}
+					}
+				},
+				{
+					"name": "GET Single Media Detail (Public - 200)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "media", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. User Watchlist (Protected - auth:api)",
+			"item": [
+				{
+					"name": "GET User Detail + Watchlist (Protected - 200)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1"]
+						}
+					}
+				},
+				{
+					"name": "POST Add Media to Watchlist (Protected - 201)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"media_id\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1", "collection"]
+						}
+					}
+				},
+				{
+					"name": "POST Add Duplicate Media (Failure - 409 Conflict)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"media_id\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1", "collection"]
+						}
+					}
+				},
+				{
+					"name": "DELETE Remove Media from Watchlist (Protected - 200)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }]
+						},
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users/1/collection/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1", "collection", "2"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Creator Studio & File Upload (Role: creator)",
+			"item": [
+				{
+					"name": "POST Create Media Pakai Token User Biasa (Failure - 403 Forbidden)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Percobaan User Biasa\",\n    \"type\": \"anime\",\n    \"genre\": \"Action\",\n    \"rating\": 8.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator/media",
+							"host": ["{{base_url}}"],
+							"path": ["api", "creator", "media"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Media + Upload Gambar Pakai Token Creator (Happy Path - 201)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "title", "value": "Solo Leveling", "type": "text" },
+								{ "key": "type", "value": "anime", "type": "text" },
+								{ "key": "genre", "value": "Action/Fantasy", "type": "text" },
+								{ "key": "rating", "value": "8.8", "type": "text" },
+								{ "key": "episodes", "value": "12", "type": "text" },
+								{ "key": "file_path", "type": "file", "src": "" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator/media",
+							"host": ["{{base_url}}"],
+							"path": ["api", "creator", "media"]
+						}
+					}
+				},
+				{
+					"name": "POST Create Media Validasi Gagal (Failure - 422)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"\",\n    \"type\": \"invalid\",\n    \"genre\": \"\",\n    \"rating\": 15\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator/media",
+							"host": ["{{base_url}}"],
+							"path": ["api", "creator", "media"]
+						}
+					}
+				},
+				{
+					"name": "PATCH Update Media Pakai Token Creator (Happy Path - 200)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }]
+						},
+						"method": "PATCH",
+						"header": [
+							{ "key": "Accept", "value": "application/json" },
+							{ "key": "Content-Type", "value": "application/json" }
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"rating\": 9.5\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/creator/media/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "creator", "media", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE Media Pakai Token Creator (Happy Path - 200)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{creator_token}}", "type": "string" }]
+						},
+						"method": "DELETE",
+						"header": [
+							{ "key": "Accept", "value": "application/json" }
+						],
+						"url": {
+							"raw": "{{base_url}}/api/creator/media/3",
+							"host": ["{{base_url}}"],
+							"path": ["api", "creator", "media", "3"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{ "key": "base_url", "value": "http://127.0.0.1:8000" },
+		{ "key": "token", "value": "" },
+		{ "key": "user_token", "value": "" },
+		{ "key": "creator_token", "value": "" }
+	]
+}
