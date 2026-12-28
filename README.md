@@ -59,6 +59,31 @@ FlipPlay adalah aplikasi katalog anime & manga berbasis **Laravel 12 REST API** 
 
 ---
 
+## Daftar Fitur & Cara Penggunaan
+
+1. **Katalog Anime & Manga (Halaman Utama)**
+   - Buka `index.html` (`http://127.0.0.1:5500`). Daftar anime dan manga dimuat otomatis dari endpoint `GET /api/media` dengan paginasi.
+   - Gunakan kolom pencarian (atau tekan `Ctrl + K`) untuk mencari judul, serta dropdown filter tipe (`Anime` / `Manga`) lalu klik **Terapkan**.
+
+2. **Autentikasi JWT (Register, Login, Logout)**
+   - **Register**: Buka halaman **Register** (`register.html`), isi nama, email, dan password (minimal 6 karakter). Akun baru otomatis terdaftar sebagai role `user`.
+   - **Login**: Buka halaman **Login** (`login.html`) dan masukkan email serta password. Token JWT dan role pengguna akan disimpan di `localStorage`.
+   - **Logout**: Klik tombol **Logout** di navbar untuk memanggil `POST /api/auth/logout` dan menghapus token dari browser.
+
+3. **Watchlist / Koleksi Pribadi (Protected Route)**
+   - Setelah login, klik tombol **+ Watchlist** pada kartu media untuk menambahkan media ke koleksi pribadi (`POST /api/users/{id}/collection`), atau klik **Cek Profil** untuk melihat status sesi aktif (`GET /api/auth/me`).
+   - Jika token kedaluwarsa atau dihapus dari DevTools, request ke endpoint protected akan mengembalikan `401` dan mengarahkan pengguna ke halaman login.
+
+4. **Creator Studio & Upload Cover (Role `creator`)**
+   - Login menggunakan akun `creator` (`creator@flipplay.local`). Menu **Creator Studio** akan otomatis muncul di navbar (disembunyikan untuk `user` dan dilindungi *route guard* di `creator-studio.html`).
+   - **Tambah Konten + Upload Gambar**: Isi form judul, tipe, genre, rating, episodes/chapters, dan pilih file gambar cover (`JPG`/`PNG`/`WEBP`), lalu klik **Simpan Konten**. Data dikirim menggunakan `FormData` dan cover tampil melalui `file_url`.
+   - **Edit & Hapus Konten**: Klik **Edit** pada daftar konten untuk memperbarui data/cover (`PATCH` via `_method=PATCH`), atau klik **Hapus** untuk menghapus konten beserta file gambarnya.
+
+5. **Validasi Input & Penanganan Error**
+   - Input tidak valid akan menampilkan pesan error `422` tepat di bawah masing-masing field form, serta menampilkan pesan yang jelas untuk error `401` (belum login/sesi berakhir) dan `403` (tidak memiliki akses role).
+
+---
+
 ## Dokumentasi Endpoint API
 
 | Method | Endpoint | Auth | Role | Deskripsi |
